@@ -323,5 +323,27 @@ Tu navegador no admite audio.
 <article id="acuerdo-bautismo-iee-2026" style="max-width:680px;margin:1rem auto;text-align:left"><figure style="margin:0"><a href="https://www.youtube.com/watch?v=m4oeUz0nd6k"><img src="https://i.ytimg.com/vi/m4oeUz0nd6k/hqdefault.jpg" alt="Miniatura de la rueda de prensa de la Asamblea Plenaria" loading="lazy" style="display:block;width:100%;max-height:460px;object-fit:contain"></a><figcaption>Imagen del vídeo oficial de la Conferencia Episcopal Española.</figcaption></figure><time datetime="2026-11-20">20 de noviembre de 2026</time><h3>La Conferencia Episcopal aprueba la firma de un acuerdo sobre el bautismo con la Iglesia Evangélica Española</h3><p>Dos teólogos protestantes y dos católicos prepararon el texto para el reconocimiento mutuo del bautismo. La Asamblea Plenaria de la Conferencia Episcopal Española ha autorizado su firma. La fecha de la firma está pendiente de confirmar.</p><a href="https://www.conferenciaepiscopal.es/130-asamblea-plenaria-cee-nota-final-rueda-prensa/">Leer el comunicado oficial</a></article><article id="puertas-abiertas-empleo-2026" style="max-width:680px;margin:1rem auto;padding:1.2rem;text-align:left;border:1px solid #ffffff38;border-radius:1rem"><figure style="margin:0"><img loading="lazy" decoding="async" src="./imagenes-fichas/puertas-abiertas-busca-un-profesional-de-comunicacion-en-espana.webp" alt="Puertas Abiertas · entidad organizadora" style="display:block;width:100%;height:auto;max-height:320px;object-fit:contain;background:#e4e9ec"><figcaption>Puertas Abiertas · entidad organizadora</figcaption></figure><time datetime="2026-11-20">20 de noviembre de 2026</time><h3>Puertas Abiertas busca un profesional de comunicación en España</h3><p>La entidad que apoya a cristianos perseguidos ha abierto una plaza de 30 horas semanales en teletrabajo para residentes en España. La persona seleccionada redactará contenidos, adaptará materiales al castellano y preparará imágenes y vídeos breves. La incorporación está prevista para enero de 2027.</p><p><a href="https://www.puertasabiertas.org/conocenos/empleo">Consultar la oferta y presentar candidatura</a> · <a href="https://actualidadevangelica.es/puertas-abiertas-busca-un-tecnico-de-contenido-y-comunicacion-digital/">Fuente: Actualidad Evangélica</a></p></article>
 <article id="ferede-coordinacion-2026" style="max-width:680px;margin:1rem auto;text-align:left;border:1px solid #ffffff38;border-radius:1rem;overflow:hidden"><figure style="margin:0"><img src="https://actualidadevangelica.es/wp-content/uploads/2026/11/comision-coordinacion-2-1024x695.jpg" alt="Comisión de Coordinación de FEREDE" loading="lazy" decoding="async" style="display:block;width:100%;max-height:420px;object-fit:contain;background:#081a2e"></figure><div style="padding:1.2rem"><time datetime="2026-11-16">16 de noviembre de 2026</time><h3>FEREDE aborda un código ético para ministros de culto</h3><p>La Comisión de Coordinación de la Federación de Entidades Religiosas Evangélicas de España revisó el trabajo del año, trató la incorporación de nuevas entidades y avanzó en la preparación del Congreso Evangélico de Barcelona de 2027. También debatió una propuesta de código ético para ministros de culto.</p><a href="https://actualidadevangelica.es/ferede-celebra-la-26-o-reunion-de-su-comision-de-coordinacion/">Leer la noticia en Actualidad Evangélica</a></div></article></section></main>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script>
+<script id="anuncios-imagen-obligatoria">
+(function () {
+  function revisar() {
+    document.querySelectorAll('#anuncios article').forEach(function (card) {
+      var imgs = Array.from(card.querySelectorAll('img'));
+      function comprobar() {
+        if (!imgs.length || imgs.every(function (img) { return img.complete && img.naturalWidth === 0; })) {
+          card.style.display = 'none';
+        }
+      }
+      imgs.forEach(function (img) {
+        img.addEventListener('error', comprobar);
+        img.addEventListener('load', comprobar);
+        img.loading = 'eager';
+      });
+      comprobar();
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', revisar);
+  else revisar();
+})();
+</script>
 </body>
 </html>
