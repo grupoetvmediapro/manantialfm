@@ -97,31 +97,30 @@ nav a:hover {background:#ffffff25;}
 #anuncios p { margin: .55rem 0; color: #e1edf7; line-height: 1.5; }
 #anuncios time, #anuncios a { color: #ffd28a; font-weight: 700; }
 #anuncios a { display: inline-block; margin-top: .4rem; text-decoration: underline; text-underline-offset: .22em; }
+#radio-toggle{font:inherit;font-weight:bold;font-size:1.15rem;border:0;width:100%;max-width:28rem;margin:1rem auto;cursor:pointer}
+[hidden]{display:none!important}.hero .logo-marca{width:clamp(72px,18vw,112px);height:auto}.hero h1{margin:.5rem 0}.guia-radio p{margin:.35rem 0}
+#agenda-breve{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:1rem}
+#agenda-breve a{display:grid;align-content:start;gap:.45rem;background:#102d47;color:white;text-align:left;border-radius:12px;padding:.75rem;text-decoration:none}
+#agenda-breve img{width:100%;height:145px;object-fit:contain;background:#081a32}#agenda-breve span,#agenda-breve time{font-size:.9rem}
+a[href="#anuncios"],#radio-error a{color:#d5f3ff}
 </style>
 </head>
 <body>
 <main>
-<header class="hero">
+<header class="hero" id="directo">
 <img class="logo-marca" src="./logo-oficial.webp" alt="" width="384" height="384" decoding="async">
-
+<h1>Manantial FM</h1><p class="tagline">Tu radio amiga, tu música, tu fe.</p>
+<audio id="radio-manantial" controls preload="none" aria-label="Escuchar Manantial FM" src="https://cast4.prosandoval.com/listen/bcn_gospel_channel/radio.mp3"></audio>
+<button class="boton" id="radio-toggle" hidden>▶ Escuchar Manantial FM</button>
+<p id="radio-error" hidden>La señal no ha cargado. <a href="https://cast4.prosandoval.com/listen/bcn_gospel_channel/radio.mp3">Abrir el directo</a></p>
+<div class="guia-radio"><small>Hora de Barcelona <b id="hora-bcn"></b></small>
+<p><strong>Ahora en antena</strong> · <span id="ahora">Información pendiente</span></p>
+<p><strong>A continuación</strong> · <span id="despues">Horario por confirmar</span></p></div></header>
+<section aria-labelledby="eventos-titulo"><h2 id="eventos-titulo">Próximos eventos</h2><div id="agenda-breve"></div><p><a href="#anuncios">Ver toda la agenda</a></p></section>
+<nav aria-label="Secciones"><a href="#directo">En directo</a><a href="#otros-medios">Nuestros otros medios</a><a href="#programacion">Programación</a><a href="#mision">Nuestra misión</a><a href="#recogida-alimentos">Recogida de alimentos</a><a href="#iglesias">Iglesias y comunidades</a><a href="#talento-cristiano">Talento Cristiano de Cataluña</a><a href="#publicidad">Publicidad</a><a href="#fundadores">Fundadores</a><a href="#apoyar">Apoyar</a><a href="#anuncios">Anuncios</a><a href="#noticias">Noticias</a></nav>
 <img src="./portada-manantial.webp" alt="Manantial FM, radio cristiana en línea las 24 horas desde Barcelona" width="2048" height="768" fetchpriority="high" style="display:block;width:100%;height:auto;border-radius:16px">
-<h1>MANANTIAL FM</h1><p class="tagline">Tu radio amiga, tu música, tu fe.</p><p>Desde Barcelona para las naciones 🌍</p><nav aria-label="Secciones"><a href="#directo">En directo</a><a href="#horizonte-sonoro">Horizonte Sonoro Radio</a><a href="#programacion">Programación</a><a href="#mision">Nuestra misión</a><a href="#recogida-alimentos">Recogida de alimentos</a><a href="#iglesias">Iglesias y comunidades</a><a href="#talento-cristiano">Talento Cristiano de Cataluña</a><a href="#publicidad">Publicidad</a><a href="#fundadores">Fundadores</a><a href="#apoyar">Apoyar</a><a href="#anuncios">Anuncios</a><a href="#noticias">Noticias</a></nav></header>
-<h2 id="directo">📻 Escuchar en directo</h2>
-
-
-<figure style="margin:1rem 0"><img src="./carteles/radio-directo.webp" alt="Micrófono y auriculares en un estudio de radio" width="1200" height="510" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:16px"></figure>
-
-<p>Elige qué quieres escuchar o ver en directo.</p>
-
-<a class="boton azul" href="https://live1.ovalcast.com/broadcaster/bcngospeltv/live/player" target="_blank" rel="noopener noreferrer">
-📺 VER BCN GOSPEL CHANNEL EN DIRECTO
-</a>
-
-
-<a class="boton azul" href="https://cast4.prosandoval.com/listen/bcn_gospel_channel/radio.mp3" target="_blank" rel="noopener">
-🎧 ESCUCHAR MANANTIAL FM EN DIRECTO
-</a>
-
+<section id="otros-medios"><h2>Nuestros otros medios</h2>
+<a class="boton azul" href="https://live1.ovalcast.com/broadcaster/bcngospeltv/live/player" target="_blank" rel="noopener noreferrer">Ver BCN Gospel Channel en directo</a>
 <section id="horizonte-sonoro" class="programa">
 <h2>🎶 Horizonte Sonoro Radio</h2>
 <audio aria-label="Horizonte Sonoro Radio en directo" controls preload="none">
@@ -131,6 +130,7 @@ Tu navegador no admite audio.
 <a class="boton azul" href="https://s3.citrus3.com:2000/public/manantialbrfm" target="_blank" rel="noopener noreferrer">▶ ESCUCHAR HORIZONTE SONORO RADIO EN CITRUS3</a>
 </section>
 
+</section>
 <section id="apoyar" aria-label="Apoya Manantial FM" style="margin-top:25px;padding-top:12px;border-top:1px solid #ffffff55">
 <h2>❤️ Ayúdanos a seguir compartiendo esperanza</h2>
 <figure style="margin:1rem 0"><img src="./carteles/radio-apoyo.webp" alt="Ilustración de voluntarios preparando ayuda comunitaria" width="1200" height="510" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:16px"></figure>
@@ -228,10 +228,10 @@ Tu navegador no admite audio.
 <p>Auditorio de la Iglesia Casa de Oración para Todas las Naciones · Av. de Matadepera, 81, Sabadell Norte.</p><p>FGC S2 hasta Sabadell Nord · Autobuses L1 y L10, Ca n’Oriac.</p></div></article>
 <article id="hillsong-noche-paz-barcelona-2026" data-event-end="2026-12-20" data-timezone="Europe/Madrid"><figure><a href="https://www.entradas.com/event/noche-de-paz-hillsong-barcelona-palau-de-congressos-de-catalunya-22419599/" style="display:block;margin:0"><img src="https://www.entradas.com/obj/media/ES-eventim/teaser/222x222/2026/nochepazbcn_222x222_promo.jpg" alt="Imagen oficial de Noche de Paz · musical de Hillsong España en Barcelona" loading="lazy" decoding="async" style="aspect-ratio:auto;max-height:480px;object-fit:contain;background:#081a2e"></a><figcaption>Imagen promocional de la venta oficial</figcaption></figure><div class="anuncio-texto"><p><strong>Destacado · España · Barcelona · Musical navideño</strong></p><time datetime="2026-12-20T17:00:00+01:00">20 de diciembre de 2026 · pases anunciados a las 13:00, 17:00 y 19:30 · hora de Barcelona</time><h3>Noche de Paz · musical de Hillsong España en Barcelona</h3><p>Hillsong España presenta un musical abierto al público que combina música en directo, voces y coreografía para celebrar la Navidad desde su propuesta cristiana.</p><p>Palau de Congressos de Catalunya · Avinguda Diagonal, 661–671 · Barcelona.</p><p><strong>Organiza</strong> · Iglesia Hillsong España, promotora identificada en la plataforma de venta.</p><p>Venta pública de entradas. El pase de las 17:00 figura en Entradas.com con entrada general de 16,83 € y posibles cargos adicionales; otros pases y tarifas deben seleccionarse en la venta oficial. Ticketmaster anuncia tres horarios. Pendiente: disponibilidad, condiciones de menores y duración. Confirma el horario de tu entrada antes de acudir.</p><a href="https://www.entradas.com/event/noche-de-paz-hillsong-barcelona-palau-de-congressos-de-catalunya-22419599/">Anuncio oficial e información de acceso</a><a href="https://www.ticketmaster.es/artist/noche-de-paz-hillsong-entradas/1476404">Consultar los pases anunciados</a><p><small>Verificado el 23 de noviembre de 2026.</small></p></div></article>
 
-<article id="spirit-sant-cugat-2026" data-event-end="2026-12-18" data-timezone="Europe/Madrid">
+<article id="spirit-sant-cugat-2026" data-city="Sant Cugat del Vallès" data-event-end="2026-12-18" data-timezone="Europe/Madrid">
 <figure style="margin:0"><img src="https://taemmavilarasau.cat/images/espectacle/1780295495_imatge_principal_spirit-of-new-orleans-slider.jpg" alt="Spirit of New Orleans Gospel Choir, imagen del Teatre-Auditori" loading="lazy" style="display:block;width:100%;height:auto"></figure>
 <div class="anuncio-texto"><time datetime="2026-12-18T20:00:00+01:00">Viernes 18 de diciembre de 2026 · 20:00 h</time><h3>Spirit of New Orleans Gospel Choir</h3><p>El coro de Nueva Orleans trae a Sant Cugat clásicos como <em>Amazing Grace</em> y <em>Oh Happy Day</em>.</p><p>Organiza el Teatre-Auditori Emma Vilarasau. Sala principal, avinguda del Pla del Vinyet, 48, Sant Cugat del Vallès.</p><p>Entrada general de 36 €. Duración aproximada de 90 minutos.</p><a href="https://taemmavilarasau.cat/programacio/espectacle/spirit-of-new-orleans-1">Programa oficial y entradas</a></div></article>
-<article id="gospel-granvia-sud-2026" data-event-end="2026-12-19" data-timezone="Europe/Madrid"><figure style="margin:0"><img loading="lazy" decoding="async" src="./imagenes-fichas/gospel-de-navidad-en-granvia-sud.webp" alt="Góspel de Navidad en Granvia Sud" style="display:block;width:100%;height:auto;max-height:320px;object-fit:contain;background:#e4e9ec"></figure>
+<article id="gospel-granvia-sud-2026" data-city="L’Hospitalet de Llobregat" data-event-end="2026-12-19" data-timezone="Europe/Madrid"><figure style="margin:0"><img loading="lazy" decoding="async" src="./imagenes-fichas/gospel-de-navidad-en-granvia-sud.webp" alt="Góspel de Navidad en Granvia Sud" style="display:block;width:100%;height:auto;max-height:320px;object-fit:contain;background:#e4e9ec"></figure>
 <div class="anuncio-texto"><time datetime="2026-12-19T12:00:00+01:00">Sábado 19 de diciembre de 2026 · 12:00 h</time><h3>Góspel de Navidad en Granvia Sud</h3><p>La Associació Gospel de L’Hospitalet dará un concierto de entrada libre en la plaça dels Veïns, en el barrio de Granvia Sud, L’Hospitalet de Llobregat.</p><p><strong>Pendiente de confirmar</strong> · Entidad organizadora. La agenda identifica a la asociación como intérprete.</p><a href="https://l-h.cat/cultura/festes.aspx">Programa municipal</a> · <a href="https://www.vine.cat/esdeveniment/460754-concert-de-gospel/">Horario y acceso</a></div></article>
 <article id="congreso-evangelico-barcelona-2027" data-event-end="2027-10-23" data-timezone="Europe/Madrid"><figure><a href="https://9congresoevangelico.es/" style="display:block;margin:0"><img src="https://9congresoevangelico.es/img/logo-dark.png" alt="9.º Congreso Evangélico · ID: identidad y misión · imagen oficial" loading="lazy" decoding="async" style="aspect-ratio:auto;max-height:480px;object-fit:contain;background:#081a2e"></a><figcaption>Identidad gráfica oficial del Congreso</figcaption></figure><div class="anuncio-texto"><p><strong>Destacado · España · Barcelona · Congreso evangélico</strong></p><time datetime="2027-10-21">21–23 de octubre de 2027 · horarios pendientes · Barcelona</time><h3>9.º Congreso Evangélico · ID: identidad y misión</h3><p>FEREDE y representantes de iglesias y entidades evangélicas convocan un encuentro nacional sobre identidad, misión y colaboración, con espacios previstos de adoración, oración y reflexión.</p><p>Barcelona. FEREDE anunció como sede el Palau Olímpic Vall d’Hebron; confirma el recinto y los accesos definitivos cuando se publique el programa.</p><p><strong>Organiza</strong> · FEREDE y Comisión Gestora del 9.º Congreso Evangélico.</p><p>Convocatoria pública para el pueblo evangélico. La web indica que la inscripción al Congreso se anunciará próximamente. El formulario del precongreso sirve para redes de conexión; no equivale a una entrada para octubre. Algunas redes estatales funcionan por invitación. Pendiente: horarios, precios, programa y apertura de inscripciones.</p><a href="https://9congresoevangelico.es/">Anuncio oficial e información de acceso</a><p><small>Verificado el 22 de noviembre de 2026.</small></p></div></article>
 <article id="regalo-prometido-barcelona-2026" data-event-end="2026-12-20" data-timezone="Europe/Madrid"><figure><a href="https://revista.adventista.es/musical-el-regalo-prometido/" style="display:block;margin:0"><img src="https://revista.adventista.es/wp-content/uploads/2026/11/GB6A0232_resultado-793x529.webp" alt="Imagen oficial de El Regalo Prometido · musical evangelístico y solidario" loading="lazy" decoding="async" style="aspect-ratio:auto;max-height:480px;object-fit:contain;background:#081a2e"></a><figcaption>Imagen difundida por la organización o su medio oficial</figcaption></figure><div class="anuncio-texto"><p><strong>Destacado · España · Barcelona · Musical</strong></p><time datetime="2026-12-20">20 de diciembre de 2026 · hora pendiente · Barcelona</time><h3>El Regalo Prometido · musical evangelístico y solidario</h3><p>La Iglesia Adventista de Barcelona-Urgell presenta una obra sobre la historia de la salvación, con canciones originales y coro en directo. La convocatoria invita a asistir también a personas ajenas a la iglesia.</p><p>Auditori Illa · Barcelona.</p><p><strong>Organiza</strong> · Proyecto El Regalo Prometido · Iglesia Adventista de Barcelona-Urgell (protestante adventista).</p><p>Anuncio público en Revista Adventista de España. Pendiente: hora, entradas o inscripción, precio, disponibilidad y entidad destinataria de la acción solidaria. Consulta la información de la organización antes de acudir.</p><a href="https://revista.adventista.es/musical-el-regalo-prometido/">Anuncio oficial e información de acceso</a><p><small>Verificado el 21 de noviembre de 2026.</small></p></div></article>
@@ -270,7 +270,7 @@ Tu navegador no admite audio.
     
     
     
-    <article id="mci-caminata-oracion-mensual" data-recurring="monthly" data-timezone="Europe/Madrid">
+    <article id="mci-caminata-oracion-mensual" data-city="Barcelona" data-recurring="monthly" data-timezone="Europe/Madrid">
       <figure>
         <img src="./anuncios/oracion.webp" alt="Grupo caminando cerca de las Torres Venecianas de Barcelona" loading="lazy" decoding="async" width="800" height="533">
         <figcaption>Imagen ilustrativa</figcaption>
@@ -340,6 +340,82 @@ Tu navegador no admite audio.
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', revisar);
   else revisar();
 })();
+</script>
+<script>
+
+const radio = document.getElementById('radio-manantial');
+const toggle = document.getElementById('radio-toggle');
+toggle.hidden = false;
+radio.controls = false;
+toggle.onclick = async () => {
+  if (!radio.paused) { radio.pause(); return; }
+  try {
+    radio.load();
+    await radio.play();
+  } catch { document.getElementById('radio-error').hidden = false; }
+};
+function labelPlayer() {
+  toggle.textContent = radio.paused ? '▶ Escuchar Manantial FM' : 'Ⅱ Pausar Manantial FM';
+}
+radio.addEventListener('play', labelPlayer);
+radio.addEventListener('playing', () => { document.getElementById('radio-error').hidden = true; });
+radio.addEventListener('pause', labelPlayer);
+radio.addEventListener('error', () => { document.getElementById('radio-error').hidden = false; });
+document.addEventListener('play', event => {
+  if (event.target.tagName === 'AUDIO') document.querySelectorAll('audio').forEach(player => {
+    if (player !== event.target) player.pause();
+  });
+}, true);
+const clock = new Intl.DateTimeFormat('es-ES', {hour:'2-digit', minute:'2-digit', timeZone:'Europe/Madrid'});
+async function refreshBroadcast() {
+  document.getElementById('hora-bcn').textContent = clock.format(new Date());
+  let current, next;
+  try {
+    const response = await fetch('https://cast4.prosandoval.com/api/nowplaying/bcn_gospel_channel', {cache:'no-store',signal:AbortSignal.timeout(10000)});
+    if (response.ok) {
+      const data = await response.json();
+      current = data.now_playing;
+      next = data.playing_next;
+    }
+  } catch {}
+  for (const [id, item, fallback] of [['ahora',current,'Información pendiente'],['despues',next,'Horario por confirmar']]) {
+    const name = item?.song?.text || item?.song?.title;
+    const start = Number(item?.played_at);
+    document.getElementById(id).textContent = name ? (start > 0 ? clock.format(start * 1000) + ' · ' : '') + name : fallback;
+  }
+}
+refreshBroadcast();
+setInterval(refreshBroadcast, 60000);
+function showEvents() {
+  const events = Array.from(document.querySelectorAll('#anuncios article[id]')).map(article => {
+    const time = article.querySelector('time[datetime]');
+    const start = time?.dateTime || '';
+    const upcoming = start.length === 10
+      ? start >= new Intl.DateTimeFormat('sv-SE',{timeZone:article.dataset.timezone || 'Europe/Madrid'}).format(new Date())
+      : Date.parse(start) >= Date.now();
+    return {article, time, start, upcoming};
+  }).filter(e => e.upcoming && e.article.querySelector('h3') && e.article.querySelector('img') && e.article.style.display !== 'none')
+    .sort((a,b) => Date.parse(a.start) - Date.parse(b.start));
+  const grid = document.getElementById('agenda-breve');
+  grid.replaceChildren();
+  for (const {article,time} of events.slice(0,3)) {
+    const link = document.createElement('a');
+    link.href = '#' + article.id;
+    const photo = document.createElement('img');
+    photo.src = article.querySelector('img').src;
+    photo.alt = '';
+    const title = document.createElement('strong');
+    title.textContent = article.querySelector('h3').textContent;
+    const location = document.createElement('span');
+    const info = article.querySelector('.anuncio-texto strong')?.textContent || '';
+    location.textContent = article.dataset.city || info.replace(/^DESTACADO · /i,'');
+    link.append(photo, title, time.cloneNode(true), location);
+    grid.append(link);
+  }
+  if (!grid.children.length) grid.textContent = 'Pendientes de nuevas fechas.';
+}
+showEvents();
+setInterval(showEvents, 60000);
 </script>
 </body>
 </html>
